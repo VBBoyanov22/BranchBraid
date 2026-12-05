@@ -1,0 +1,193 @@
+:root {
+  --motion-quick: 140ms;
+  --motion-enter: 210ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.loading-status {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+}
+
+.loading-indicator {
+  display: inline-block;
+  align-self: center;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent-ink);
+  border-radius: 50%;
+}
+
+@media (hover: hover) {
+  .auth-github:not(:disabled):hover {
+    border-color: var(--border-strong);
+    background: var(--hover);
+  }
+
+  .account-card a.account-secondary:hover,
+  .account-card button.account-secondary:not(:disabled):hover {
+    background: var(--hover);
+  }
+
+  .workspace-avatar:hover { box-shadow: 0 0 0 3px var(--selected); }
+  .example-switch button[aria-pressed="false"]:hover { background: var(--subtle); }
+
+  .story-faq summary:hover,
+  .story-link:hover { color: var(--accent-ink); }
+}
+
+.auth-form input:focus:not([aria-invalid="true"]),
+.account-profile-form input:not([readonly]):focus,
+.account-email-value:focus-within,
+.account-password-fields input:focus,
+.repository-search:focus {
+  border-color: var(--focus-border);
+  box-shadow: 0 0 0 2px var(--focus-ring);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root { scroll-behavior: smooth; }
+
+  .loading-status {
+    animation: motion-fade var(--motion-quick) ease-out 160ms both;
+  }
+
+  .loading-indicator { animation: motion-spin 750ms linear 160ms infinite; }
+
+  .example-switch::before {
+    transition: translate var(--motion-enter) var(--motion-ease);
+  }
+
+  .button,
+  .target,
+  .example-switch button,
+  dialog button,
+  .auth-github,
+  .account-remove-photo,
+  .workspace-avatar,
+  .workspace-nav-group a,
+  .workspace-sign-out button,
+  .repository-option,
+  .workspace-visibility button,
+  .code-search-results button,
+  .map-files button,
+  .review-findings summary {
+    transition:
+      background-color var(--motion-quick) ease,
+      border-color var(--motion-quick) ease,
+      color var(--motion-quick) ease,
+      translate var(--motion-quick) var(--motion-ease);
+  }
+
+  .button:not(:disabled):active,
+  .example-switch button:active,
+  dialog button:active,
+  .auth-github:not(:disabled):active {
+    translate: 0 1px;
+    box-shadow: none;
+  }
+
+  .auth-form input,
+  .account-profile-form input,
+  .account-email-value,
+  .account-password-fields input,
+  .repository-search {
+    transition: border-color var(--motion-quick) ease, box-shadow var(--motion-quick) ease;
+  }
+
+  .impact-graph > div,
+  .graph-evidence,
+  .auth-rules,
+  .account-password-form,
+  .repository-preview {
+    animation: motion-enter var(--motion-enter) var(--motion-ease) both;
+  }
+
+  .impact-graph > div:last-child { animation-delay: 30ms; }
+
+  .graph-edge {
+    transform-origin: left center;
+    animation: trace-connect var(--motion-enter) var(--motion-ease) both;
+  }
+
+  .account-feedback,
+  .auth-error,
+  .auth-notice:not(:empty),
+  .repository-feedback,
+  .repository-empty,
+  .story-faq details[open] p {
+    animation: motion-fade var(--motion-quick) ease-out both;
+  }
+
+  .account-avatar img { animation: motion-fade var(--motion-enter) ease-out both; }
+
+  dialog[open] {
+    animation: motion-enter var(--motion-enter) var(--motion-ease) both;
+  }
+
+  dialog[open]::backdrop { animation: motion-fade var(--motion-quick) ease-out both; }
+
+  .story-faq summary,
+  .story-link,
+  .repository-text-action {
+    transition: color var(--motion-quick) ease;
+  }
+
+  @media (hover: hover) {
+    .button:not(:disabled):not(:active):hover,
+    .auth-github:not(:disabled):not(:active):hover {
+      translate: 0 -1px;
+    }
+  }
+
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 38%) {
+    .score-track div {
+      transform-origin: left center;
+      animation: chart-grow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 18%;
+    }
+  }
+}
+
+@keyframes motion-enter {
+  from { opacity: 0.86; translate: 0 5px; }
+}
+
+@keyframes motion-fade {
+  from { opacity: 0; }
+}
+
+@keyframes motion-spin {
+  to { rotate: 1turn; }
+}
+
+@keyframes trace-connect {
+  from { opacity: 0.6; scale: 0.72 1; }
+}
+
+@keyframes chart-grow {
+  from { transform: scaleX(0.35); }
+  to { transform: scaleX(1); }
+}
+
+.route-content[tabindex="-1"]:focus,
+.route-content main[tabindex="-1"]:focus { outline: none; }
+
+/* Keep the app chrome steady while the next main view becomes available. */
+.route-content main:not(.workspace-session-feedback) {
+  animation: route-enter 160ms var(--motion-ease);
+}
+
+@keyframes route-enter {
+  from { opacity: 0.9; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-content main:not(.workspace-session-feedback) {
+    animation: none;
+  }
+}

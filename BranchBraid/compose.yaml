@@ -1,0 +1,33 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: branchbraid
+      POSTGRES_USER: branchbraid
+      POSTGRES_PASSWORD: ${BRANCHBRAID_DB_PASSWORD:?Set a database password outside Git}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U branchbraid -d branchbraid"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file:
+      - path: ${BRANCHBRAID_SERVICE_ENV:-.runtime/backend.env}
+        required: false
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      BRANCHBRAID_DB_URL: jdbc:postgresql://db:5432/branchbraid
+      BRANCHBRAID_DB_USER: branchbraid
+      BRANCHBRAID_DB_PASSWORD: ${BRANCHBRAID_DB_PASSWORD}
+      BRANCHBRAID_SECURE_COOKIE: ${BRANCHBRAID_SECURE_COOKIE:-true}
+    ports:
+      - "127.0.0.1:${BRANCHBRAID_HTTP_PORT:-8080}:8080"
+volumes:
+  postgres-data:

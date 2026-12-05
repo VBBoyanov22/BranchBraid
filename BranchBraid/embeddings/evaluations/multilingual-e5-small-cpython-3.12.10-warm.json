@@ -1,0 +1,199 @@
+{
+  "model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "profile": "e5-onnx-1e98c440e201824f3759370198e936ef39d1c8feb499c48fc0c8cc94c27ae3a0",
+  "dimensions": 384,
+  "model_files": {
+    "model.onnx": "ca456c06b3a9505ddfd9131408916dd79290368331e7d76bb621f1cba6bc8665",
+    "tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+  },
+  "corpus": "CPython v3.12.10, first 12 lines of each public function",
+  "host": "Darwin 25.0.0 arm64",
+  "documents": [
+    {
+      "target": "textwrap.dedent",
+      "start_line": 419,
+      "excerpt_sha256": "709ab18d6adf09357c52a2af629719ca5a9892b29ff30f19556d2d31721883b4"
+    },
+    {
+      "target": "functools.lru_cache",
+      "start_line": 482,
+      "excerpt_sha256": "0fffb43c1e44a14f10db476809d0b71d8ad4ca7d1917843b0e4c456eb7db0648"
+    },
+    {
+      "target": "shutil.copytree",
+      "start_line": 557,
+      "excerpt_sha256": "79905291da4694f1233ceb6aec551d3277d2ef816439a9c0c4caae4cb4be8e30"
+    },
+    {
+      "target": "zipfile.is_zipfile",
+      "start_line": 222,
+      "excerpt_sha256": "841f5c930059f24d0de428046bd90952e909d5cda5de9b531e3a3654a9f66bd9"
+    },
+    {
+      "target": "json.loads",
+      "start_line": 299,
+      "excerpt_sha256": "05b34ad153db26490e6a61172e3f8b0e75fc55637fc8eb4a2c5823369ca86599"
+    },
+    {
+      "target": "gzip.compress",
+      "start_line": 619,
+      "excerpt_sha256": "17e4247cd0b462ee2424f2b1666c271ac1bb150b2af9507cf755e8da47bd4d3f"
+    },
+    {
+      "target": "ipaddress.ip_network",
+      "start_line": 57,
+      "excerpt_sha256": "cc50a3f05fc87ca0e67f463151c6c5047f380013eeda504a3bb21579f9cd8c3c"
+    },
+    {
+      "target": "base64.b64decode",
+      "start_line": 65,
+      "excerpt_sha256": "9bfd9de7c1340f07b7fc6f5b6cd668e70677fbc5b9fa027c8a194f4f8f83979d"
+    },
+    {
+      "target": "uuid.uuid5",
+      "start_line": 727,
+      "excerpt_sha256": "3f6bde79202c6c1ae3934b75a276502d6d1ef8c503b7d0bfac21159471f2b25f"
+    },
+    {
+      "target": "difflib.get_close_matches",
+      "start_line": 666,
+      "excerpt_sha256": "9c2867f15f54343522d3e7bc4607da17dd327ed7c05b2614adecad66e9069c86"
+    }
+  ],
+  "document_batch": {
+    "elapsed_ms": 2003.9
+  },
+  "warm_query_p50_ms": 11.5,
+  "warm_query_p95_ms": 14.6,
+  "worker_peak_rss_mib": 1681.3,
+  "summary": {
+    "en": {
+      "queries": 6,
+      "top_1": 6,
+      "top_3": 6,
+      "mrr": 1.0
+    },
+    "bg": {
+      "queries": 6,
+      "top_1": 5,
+      "top_3": 6,
+      "mrr": 0.9167
+    },
+    "all": {
+      "queries": 12,
+      "top_1": 11,
+      "top_3": 12,
+      "mrr": 0.9583
+    }
+  },
+  "trials": [
+    {
+      "language": "en",
+      "question": "Remove leading indentation common to every nonempty line of a multiline string.",
+      "target": "textwrap.dedent",
+      "rank": 1,
+      "top_result": "textwrap.dedent",
+      "top_cosine": 0.89976,
+      "elapsed_ms": 11.5
+    },
+    {
+      "language": "bg",
+      "question": "Как да премахна общия отстъп в началото на всеки ред от многострочен низ?",
+      "target": "textwrap.dedent",
+      "rank": 2,
+      "top_result": "json.loads",
+      "top_cosine": 0.77717,
+      "elapsed_ms": 13.2
+    },
+    {
+      "language": "en",
+      "question": "Avoid recomputing a function, evicting older cached calls when space runs out.",
+      "target": "functools.lru_cache",
+      "rank": 1,
+      "top_result": "functools.lru_cache",
+      "top_cosine": 0.86587,
+      "elapsed_ms": 14.6
+    },
+    {
+      "language": "bg",
+      "question": "Коя функция копира рекурсивно директорията, включително вложените папки?",
+      "target": "shutil.copytree",
+      "rank": 1,
+      "top_result": "shutil.copytree",
+      "top_cosine": 0.80969,
+      "elapsed_ms": 11.5
+    },
+    {
+      "language": "en",
+      "question": "Does this file have the signature of a ZIP archive?",
+      "target": "zipfile.is_zipfile",
+      "rank": 1,
+      "top_result": "zipfile.is_zipfile",
+      "top_cosine": 0.87069,
+      "elapsed_ms": 9.7
+    },
+    {
+      "language": "bg",
+      "question": "Как да преобразувам текстов JSON документ в речник на Python?",
+      "target": "json.loads",
+      "rank": 1,
+      "top_result": "json.loads",
+      "top_cosine": 0.81134,
+      "elapsed_ms": 11.0
+    },
+    {
+      "language": "en",
+      "question": "Compress a byte string to a gzip representation in memory.",
+      "target": "gzip.compress",
+      "rank": 1,
+      "top_result": "gzip.compress",
+      "top_cosine": 0.9277,
+      "elapsed_ms": 9.9
+    },
+    {
+      "language": "bg",
+      "question": "От CIDR текст ми трябва обект за IPv4 или IPv6 мрежа.",
+      "target": "ipaddress.ip_network",
+      "rank": 1,
+      "top_result": "ipaddress.ip_network",
+      "top_cosine": 0.85253,
+      "elapsed_ms": 11.6
+    },
+    {
+      "language": "en",
+      "question": "Recover binary data from text encoded in Base64.",
+      "target": "base64.b64decode",
+      "rank": 1,
+      "top_result": "base64.b64decode",
+      "top_cosine": 0.88523,
+      "elapsed_ms": 10.7
+    },
+    {
+      "language": "bg",
+      "question": "Търся детерминистичен UUID, получен от име чрез хеширане с SHA-1.",
+      "target": "uuid.uuid5",
+      "rank": 1,
+      "top_result": "uuid.uuid5",
+      "top_cosine": 0.88061,
+      "elapsed_ms": 13.3
+    },
+    {
+      "language": "en",
+      "question": "Find the closest spelling suggestions among several candidate strings.",
+      "target": "difflib.get_close_matches",
+      "rank": 1,
+      "top_result": "difflib.get_close_matches",
+      "top_cosine": 0.87788,
+      "elapsed_ms": 11.1
+    },
+    {
+      "language": "bg",
+      "question": "Как да намеря думите от даден списък, които най-много приличат на въведената дума?",
+      "target": "difflib.get_close_matches",
+      "rank": 1,
+      "top_result": "difflib.get_close_matches",
+      "top_cosine": 0.79096,
+      "elapsed_ms": 13.0
+    }
+  ]
+}

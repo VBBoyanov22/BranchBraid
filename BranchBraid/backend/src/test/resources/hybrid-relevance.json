@@ -1,0 +1,17 @@
+{
+  "files": [
+    {"path":"accounts/session.py","language":"python","source_excerpt":"def invalidate_session(store, session_id):\n    # Sign the user out by deleting the active login session.\n    store.delete(session_id)","symbols":[{"qualified_name":"accounts.session.invalidate_session","kind":"function","span":{"start_line":1,"end_line":3}}]},
+    {"path":"storage/cache.py","language":"python","source_excerpt":"def evict_oldest(cache):\n    # When memory is full remove the least recently used cached entry.\n    return cache.popitem(last=False)","symbols":[{"qualified_name":"storage.cache.evict_oldest","kind":"function","span":{"start_line":1,"end_line":3}}]},
+    {"path":"network/retries.py","language":"python","source_excerpt":"def backoff(attempt):\n    # Wait longer between retry attempts when a network request fails.\n    return min(60, 2 ** attempt)","symbols":[{"qualified_name":"network.retries.backoff","kind":"function","span":{"start_line":1,"end_line":3}}]},
+    {"path":"invoices/total.py","language":"python","source_excerpt":"def sum_invoice(items):\n    # Add all line item prices to calculate the amount due.\n    return sum(item.price for item in items)","symbols":[{"qualified_name":"invoices.total.sum_invoice","kind":"function","span":{"start_line":1,"end_line":3}}]}
+  ],
+  "queries": [
+    {"query":"invalidate_session","relevant":"accounts/session.py"},
+    {"query":"evict_oldest","relevant":"storage/cache.py"},
+    {"query":"backoff","relevant":"network/retries.py"},
+    {"query":"How does signing out end a login?","relevant":"accounts/session.py"},
+    {"query":"Which entry is discarded if the cache runs out of space?","relevant":"storage/cache.py"},
+    {"query":"Как се изчислява общата сума за плащане по фактура?","relevant":"invoices/total.py"},
+    {"query":"Къде се увеличава времето за изчакване след мрежова грешка?","relevant":"network/retries.py"}
+  ]
+}

@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+runtime=/srv/project/BranchBraid/.runtime
+backend_url=http://127.0.0.1:8080
+
+if curl --noproxy '*' --fail --silent --max-time 2 --output /dev/null \
+    "$backend_url/v1/auth/csrf"; then
+    printf 'BranchBraid is already running at %s.\n' "$backend_url"
+    exit 0
+fi
+
+for env_file in "$runtime/java/env" "$runtime/postgresql/backend.env"; do
+    if [[ ! -r "$env_file" ]]; then
+        printf 'Cannot read the server runtime file %s.\n' "$env_file" >&2
+        exit 1
+    fi
+    source "$env_file"
+done
+
+for env_file in "$runtime/backend/registration.env" "$runtime/backend/github.env" "$runtime/backend/billing.env" "$runtime/backend/indexing.env"; do
+    if [[ -r "$env_file" ]]; then
+        source "$env_file"
+    fi
+done
+
+export BRANCHBRAID_BIND_ADDRESS=127.0.0.1
+export BRANCHBRAID_SECURE_COOKIE=false
+export SERVER_PORT=8080
+exec mvn spring-boot:run

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#16382c" />
+    <meta
+      name="description"
+      content="Trace dependencies and review changes with evidence from the exact commit."
+    />
+    <!-- Paint the same canvas before Vite loads the app on direct visits and navigation. -->
+    <style>
+      :root {
+        --light-canvas: #f7f8f4;
+        --dark-canvas: #101916;
+        --canvas: var(--light-canvas);
+        background-color: var(--canvas);
+        color-scheme: light;
+      }
+
+      :root[data-theme="dark"] {
+        --canvas: var(--dark-canvas);
+        color-scheme: dark;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme]) {
+          --canvas: var(--dark-canvas);
+          color-scheme: dark;
+        }
+      }
+    </style>
+    <link rel="icon" href="/mark.svg" />
+    <script>
+      (() => {
+        let preference = "system";
+        try {
+          const saved = localStorage.getItem("branchbraid-theme");
+          if (saved === "light" || saved === "dark") preference = saved;
+        } catch {
+          // Follow the system preference when storage is unavailable.
+        }
+        const root = document.documentElement;
+        root.dataset.themePreference = preference;
+        root.dataset.theme = preference === "system"
+          ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+          : preference;
+        if (root.dataset.theme === "dark") {
+          document.querySelector('link[rel="icon"]').href = "/mark-on-dark.svg";
+        }
+      })();
+    </script>
+    <title>BranchBraid · Repository intelligence</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,81 @@
+.graph-explorer { width: 100%; max-width: 1240px; overflow-wrap: anywhere; }
+.graph-explorer .map-layout { display: block; }
+.graph-explorer .map-detail { margin-top: 18px; }
+.graph-file-picker { margin-top: 20px; }
+.graph-explorer .map-files { max-height: 195px; overflow: auto; }
+.graph-file-picker > summary { cursor: pointer; font-weight: 650; }
+.diagram-content { display: grid; gap: 12px; }
+.diagram-help { color: var(--muted); font-size: 13px; }
+.diagram-canvas {
+  height: clamp(330px, 52vh, 480px);
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--code-bg);
+  --xy-controls-button-background-color: var(--surface);
+  --xy-controls-button-background-color-hover: var(--hover);
+  --xy-controls-button-color: var(--ink);
+  --xy-controls-button-border-color: var(--border);
+}
+.diagram-file {
+  display: grid;
+  align-content: center;
+  gap: 3px;
+  width: 178px;
+  height: 54px;
+  padding: 6px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  text-align: left;
+  background: var(--surface);
+  color: var(--ink);
+}
+.diagram-file strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 13px/1.3 ui-monospace, monospace; }
+.diagram-file span { color: var(--muted); font-size: 11px; }
+.diagram-file[aria-pressed="true"], .diagram-center { background: var(--selected); border-color: var(--accent-ink); }
+.diagram-canvas .react-flow__handle { opacity: 0; }
+.import-graph-picker { display: grid; gap: 6px; min-width: 0; font-size: 13px; color: var(--muted); }
+.import-graph-picker select { min-width: 0; width: 100%; padding: 8px; border: 1px solid var(--border-strong); border-radius: 7px; background: var(--surface); color: var(--ink); }
+.import-graph-reference { padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--inset); }
+.import-graph-reference code { display: block; }
+.import-graph-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; }
+.diagram-evidence { display: grid; gap: 8px; font-size: 14px; }
+
+.graph-summary { display: grid; gap: 18px; margin-top: 20px; }
+.graph-counts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--inset);
+}
+.graph-counts > div { padding: clamp(8px, 2vw, 16px); }
+.graph-counts > div + div { border-inline-start: 1px solid var(--border); }
+.graph-counts dt { color: var(--muted); font-size: 13px; }
+.graph-counts dd { margin: 4px 0 0; font-size: 24px; font-variant-numeric: tabular-nums; }
+.graph-relationship-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.graph-relationships { min-width: 0; }
+.graph-relationships h3, .graph-no-links h3 { margin-block: 0 8px; font-size: 16px; }
+.graph-relationships ul { list-style: none; padding: 0; margin: 8px 0 0; border-top: 1px solid var(--border); }
+.graph-relationships li { border-bottom: 1px solid var(--border); }
+.graph-relationships summary, .graph-diagram > summary { cursor: pointer; padding: 12px 8px; overflow-wrap: anywhere; }
+.graph-relationships summary:hover, .graph-relationships details[open] > summary { background: var(--hover); }
+.graph-relationships summary span { display: block; padding-inline-start: 15px; color: var(--muted); font-size: 12px; }
+.graph-relationship-detail { display: grid; gap: 8px; padding: 10px; }
+.graph-relationship-detail .import-graph-actions { align-items: baseline; gap: 8px 16px; font-size: 14px; }
+.graph-relationships > p, .graph-no-links > p { margin-block: 6px 12px; color: var(--muted); }
+.graph-no-links { padding: 16px; border-inline-start: 3px solid var(--border-strong); background: var(--inset); }
+.graph-no-links p { max-width: 67ch; }
+.graph-no-links button { font-size: 14px; }
+.graph-diagram { border-top: 1px solid var(--border); }
+.graph-explorer .map-detail:focus { outline-offset: -3px; }
+
+@media (max-width: 700px) {
+  .graph-relationship-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .graph-relationship-detail { animation: motion-fade var(--motion-quick) var(--motion-ease); }
+}

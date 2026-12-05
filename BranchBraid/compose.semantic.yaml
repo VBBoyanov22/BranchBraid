@@ -1,0 +1,29 @@
+services:
+  semantic-db-init:
+    image: pgvector/pgvector:pg16
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGDATABASE: branchbraid
+      PGUSER: branchbraid
+      PGPASSWORD: ${BRANCHBRAID_DB_PASSWORD:?Set a database password outside Git}
+    command: ["psql", "-X", "-v", "ON_ERROR_STOP=1", "-c", "CREATE EXTENSION IF NOT EXISTS vector WITH SCHEMA public"]
+    restart: "no"
+  backend:
+    build:
+      target: semantic
+    depends_on:
+      semantic-db-init:
+        condition: service_completed_successfully
+    environment:
+      BRANCHBRAID_SEMANTIC_ENABLED: 'true'
+      SPRING_FLYWAY_LOCATIONS: classpath:db/migration,classpath:db/semantic
+    volumes:
+      - type: bind
+        source: ${BRANCHBRAID_E5_MODEL_DIR:?Set the host directory containing model.onnx and tokenizer.json}
+        target: /models/e5
+        read_only: true
+        bind:
+          create_host_path: false

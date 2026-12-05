@@ -1,0 +1,14 @@
+**
+!backend/
+!backend/pom.xml
+!backend/src/
+!backend/src/**
+!indexer/
+!indexer/requirements.txt
+!indexer/*.py
+!embeddings/
+!embeddings/requirements.txt
+!embeddings/encode.py
+!scripts/
+!scripts/branchbraid-project-setup.py
+!scripts/branchbraid-mcp-pair.py

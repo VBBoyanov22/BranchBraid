@@ -1,0 +1,68 @@
+name: Backend checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_PASSWORD: local-ci
+          POSTGRES_DB: branchbraid_ci
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 3s --health-retries 15
+    env:
+      SPRING_FLYWAY_DEFAULT_SCHEMA: bb_app
+      SPRING_DATASOURCE_HIKARI_SCHEMA: bb_app
+      BRANCHBRAID_TEST_DB_URL: jdbc:postgresql://127.0.0.1:5432/branchbraid_ci
+      BRANCHBRAID_TEST_DB_USER: postgres
+      BRANCHBRAID_TEST_DB_PASSWORD: local-ci
+      BRANCHBRAID_TEST_POSTGRES: 'true'
+      BRANCHBRAID_DB_URL: jdbc:postgresql://127.0.0.1:5432/branchbraid_ci
+      BRANCHBRAID_DB_USER: postgres
+      BRANCHBRAID_DB_PASSWORD: local-ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r indexer/requirements.txt -r embeddings/requirements.txt onnx==1.17.0
+      - name: Prepare offline embedding fixture and pgvector
+        run: |
+          python embeddings/make_test_model.py "$RUNNER_TEMP/fixture-model"
+          echo "BRANCHBRAID_TEST_VECTOR_MODEL=$RUNNER_TEMP/fixture-model" >> "$GITHUB_ENV"
+          echo "BRANCHBRAID_TEST_VECTOR_PYTHON=$(command -v python)" >> "$GITHUB_ENV"
+          PGPASSWORD=local-ci psql -h 127.0.0.1 -U postgres -d branchbraid_ci -c 'CREATE EXTENSION IF NOT EXISTS vector' -c 'CREATE SCHEMA bb_app'
+
+      - run: python -m unittest discover -s indexer/tests
+      - run: python -B -m unittest discover -s scripts/tests
+      - run: mvn -B -ntp -f backend/pom.xml test
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --no-audit --no-fund && CHROME_BIN="$(command -v google-chrome)" npm run test:projects
+        working-directory: frontend
+      - run: docker compose config --quiet
+      - run: docker compose -f compose.yaml -f compose.semantic.yaml -f compose.web.yaml config --quiet
+        env:
+          BRANCHBRAID_E5_MODEL_DIR: /tmp/fixture-model
+      - name: Start the same-origin preview and check the runtime user
+        shell: bash
+        run: |
+          export BRANCHBRAID_E5_MODEL_DIR="$RUNNER_TEMP/fixture-model" BRANCHBRAID_WEB_PORT=18851
+          compose=(docker compose -p branchbraid_ci_preview -f compose.yaml -f compose.semantic.yaml -f compose.web.yaml)
+          trap '"${compose[@]}" down -v' EXIT
+          "${compose[@]}" up -d --build
+          curl --retry 30 --retry-all-errors --retry-delay 2 --silent --show-error --fail http://127.0.0.1:18851/v1/auth/csrf | python -c 'import json,sys; assert json.load(sys.stdin)["token"]'
+          curl -fsS http://127.0.0.1:18851/workspace | grep -q '<div id="root"'
+          "${compose[@]}" exec -T backend /opt/indexer/bin/python /app/indexer/snapshot.py --help >/dev/null
+          "${compose[@]}" exec -T backend sh -c 'test -r /app/embeddings/encode.py && test -r /models/e5/model.onnx'

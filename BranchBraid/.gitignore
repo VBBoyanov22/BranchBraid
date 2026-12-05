@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.dump
+
+# Local service configuration and runtime files
+/.runtime/
+*.env
+skills-lock.json
+.agents/

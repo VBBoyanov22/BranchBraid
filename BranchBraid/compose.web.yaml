@@ -1,0 +1,18 @@
+services:
+  backend:
+    environment:
+      BRANCHBRAID_BIND_ADDRESS: 127.0.0.1
+      BRANCHBRAID_SECURE_COOKIE: ${BRANCHBRAID_SECURE_COOKIE:-false}
+      BRANCHBRAID_MCP_ENABLED: ${BRANCHBRAID_MCP_ENABLED:-true}
+      BRANCHBRAID_MCP_TRUSTED_PEER: ""
+      SERVER_FORWARD_HEADERS_STRATEGY: none
+    ports: !override
+      - "127.0.0.1:${BRANCHBRAID_WEB_PORT:-8081}:8081"
+  web:
+    build:
+      context: ./frontend
+    network_mode: service:backend
+    depends_on:
+      backend:
+        condition: service_started
+        restart: true

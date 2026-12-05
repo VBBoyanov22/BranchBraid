@@ -1,0 +1,264 @@
+.auth-page {
+  --auth-inset: clamp(16px, 2vw, 24px);
+  --auth-height-deficit: max(0px, calc(860px - 100dvh));
+  display: grid;
+  grid-template-columns: minmax(0, 513px) minmax(0, 504px);
+  column-gap: clamp(32px, 8.3vw, 98px);
+  align-items: start;
+  max-width: 1280px;
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: var(--auth-inset);
+  font-family: var(--ui-font);
+}
+
+.auth-brand-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: min(812px, calc(100dvh - 2 * var(--auth-inset)));
+  padding: 27px clamp(24px, 3.08vw, 36px) max(24px, calc(44px - var(--auth-height-deficit) * 0.16));
+  border-radius: 14px;
+  background: var(--forest);
+  color: var(--on-forest);
+}
+
+.auth-brand {
+  align-self: flex-start;
+}
+
+.auth-brand img {
+  display: block;
+  width: 188px;
+  max-width: 100%;
+  height: auto;
+}
+
+.auth-brand-story {
+  margin-top: max(24px, calc(124px - var(--auth-height-deficit) * 0.42));
+}
+
+.auth-brand-story h2 {
+  margin: 20px 0 max(22px, calc(52px - var(--auth-height-deficit) * 0.18));
+  font-size: clamp(32px, 3.59vw, 42px);
+  font-weight: 680;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+}
+
+.auth-trace {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 504 / 316;
+  margin: 0;
+  border: 1px solid #39604b;
+  border-radius: 13px;
+  background: #0f291f radial-gradient(#335342 0.8px, transparent 0.9px);
+  background-size: 15px 22px;
+  color: #b6c8b6;
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.auth-trace-caption,
+.auth-trace-commit {
+  position: absolute;
+  inset-inline: 4.3% 12%;
+  font-size: clamp(8px, 2.5cqi, 11px);
+}
+
+.auth-trace-caption {
+  top: 4.8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-transform: uppercase;
+}
+
+.auth-trace-caption .pill {
+  font-size: inherit;
+  text-transform: none;
+}
+
+.auth-trace-commit { bottom: 6.5%; }
+.auth-graph, .auth-graph svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.auth-graph path { fill: none; stroke: #9bc682; stroke-width: 2.5; stroke-linecap: round; }
+.auth-node {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  height: 15%;
+  padding: 0 2%;
+  border: 1px solid #689165;
+  border-radius: 7px;
+  background: #224634;
+  color: #f0f8ec;
+  font: 400 clamp(7.5px, 2.52cqi, 11.3px)/1.2 "IBM Plex Mono", monospace;
+  overflow-wrap: anywhere;
+}
+.auth-node-source {
+  top: 41%;
+  left: 5.2%;
+  width: 26%;
+  border-color: transparent;
+  background: #c9f47d;
+  color: #0f291f;
+}
+.auth-node-session, .auth-node-tokens { left: 47.4%; }
+.auth-node-session { top: 21.8%; width: 38%; }
+.auth-node-tokens { top: 62.3%; width: 37%; }
+
+@container (max-width: 290px) {
+  .auth-node-source { left: 3%; width: 33%; padding-inline: 1%; }
+}
+.auth-content {
+  min-width: 0;
+  margin-top: max(24px, calc(103px - var(--auth-height-deficit) * 0.38));
+  color: var(--ink);
+}
+.auth-content h1 {
+  margin: 0 0 16px;
+  font-size: clamp(32px, 3.42vw, 40px);
+  font-weight: 680;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+.auth-content p { line-height: 1.5; }
+.auth-content > p { color: var(--muted); }
+.auth-content > h1 + p { font-size: 17px; }
+.auth-github,
+.auth-form .button {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 15px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 650;
+  text-align: left;
+}
+.auth-github {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 33px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.auth-github img { flex: none; }
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 25px 0 28px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+.auth-divider::before, .auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.auth-divider::before { flex: 0.88; }
+.auth-form { display: grid; }
+.auth-form label {
+  display: grid;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 18px;
+}
+.auth-form label + label { margin-top: 28px; }
+.auth-form input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  background: var(--surface);
+  color: inherit;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.auth-form input::placeholder { color: var(--muted); opacity: 1; }
+.auth-form .button { margin-top: 30px; }
+.auth-recovery {
+  justify-self: start;
+  margin-top: 17px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent-ink);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 19px;
+}
+.auth-recovery:hover, .auth-alternate a:hover { text-decoration: underline; }
+.auth-alternate { display: flex; flex-wrap: wrap; gap: 4px 11px; margin-top: 31px; font-size: 15px; }
+.auth-alternate a { color: var(--accent-ink); font-weight: 650; }
+.auth-content button:disabled { opacity: 0.7; cursor: wait; }
+.auth-content .auth-error { margin-top: 16px; color: var(--danger); }
+.auth-notice:not(:empty) { margin-top: 12px; }
+.auth-email { margin-bottom: 20px; overflow-wrap: anywhere; }
+.auth-session-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.auth-form .auth-confirmation { margin-top: 21px; }
+.auth-rules { margin: 8px 0 0; padding: 0; list-style: none; font-size: 13px; }
+.auth-rules li + li { margin-top: 4px; }
+.auth-match { margin-top: 7px; font-size: 13px; }
+.auth-match:empty { display: none; }
+.auth-rules [data-met="false"], .auth-match[data-met="false"] { color: var(--danger); }
+.auth-rules [data-met="true"], .auth-match[data-met="true"] { color: var(--accent-ink); }
+.auth-form input[aria-invalid="true"] { border-color: var(--danger); }
+.auth-captcha { margin-top: 18px; font-size: 14px; }
+.auth-captcha-widget:empty { min-height: 140px; }
+.auth-captcha + .button, .auth-verify { margin-top: 18px; }
+
+@media (min-width: 841px) and (max-height: 760px) {
+  .auth-github { margin-top: 24px; }
+  .auth-divider { margin-block: 18px 20px; }
+  .auth-form label + label { margin-top: 20px; }
+  .auth-form .button { margin-top: 22px; }
+  .auth-alternate { margin-top: 22px; }
+}
+
+@media (max-width: 840px) {
+  .auth-page {
+    grid-template-columns: minmax(0, 504px);
+    grid-template-areas: "brand" "form" "story";
+    justify-content: center;
+    align-content: start;
+    gap: clamp(24px, 5vw, 36px);
+  }
+  .auth-brand-panel { display: contents; }
+  .auth-brand,
+  .auth-brand-story {
+    background: var(--forest);
+    color: var(--on-forest);
+    border-radius: 14px;
+    padding: clamp(16px, 4vw, 26px);
+  }
+  .auth-brand { grid-area: brand; display: block; }
+  .auth-brand-story { grid-area: story; margin-top: 0; }
+  .auth-brand-story h2 { margin: 12px 0 22px; }
+  .auth-brand-story h2 br { display: none; }
+  .auth-content { grid-area: form; margin: 0; }
+  .auth-content > h1 + p { font-size: 16px; }
+  .auth-form input { font-size: 16px; }
+  .auth-github, .auth-form .button, .auth-recovery { min-height: 44px; }
+  .auth-github { margin-top: 26px; }
+  .auth-recovery { margin-top: 7px; }
+  .auth-recovery + .button { margin-top: 17px; }
+}
+
+.auth-brand-story h2,
+.auth-content h1 {
+  font-family: ui-serif, Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -.04em;
+}
+.auth-brand-story h2 { line-height: 1.08; }
+
+@media (min-width: 841px) {
+  .auth-trace { box-shadow: 0 0 0 5px rgb(255 255 255 / 5%); }
+}
